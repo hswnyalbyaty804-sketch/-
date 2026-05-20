@@ -13,7 +13,9 @@ app.use(express.urlencoded({ extended: true }));
 // ── Connect MongoDB ──
 mongoose.connect(process.env.MONGODB_URI, {
   dbName: process.env.DB_NAME || 'pharmacy_db',
-  serverSelectionTimeoutMS: 10000,
+serverSelectionTimeoutMS: 30000,
+connectTimeoutMS: 30000,
+socketTimeoutMS: 30000,
 })
 .then(() => {
   console.log('✅ متصل بـ MongoDB Atlas بنجاح');
